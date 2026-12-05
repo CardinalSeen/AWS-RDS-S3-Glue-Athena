@@ -47,7 +47,7 @@ Amazon Athena requires an S3 location to store query results and metadata.
 1. Sign in to the **AWS Management Console**
 2. Navigate to Amazon Athena: https://console.aws.amazon.com/athena
 
-![Athena Console](03-04-01-athena-console.png)
+![Athena Console](03-04-01-amazon-athena-site.png)
 
 ### 1.2 Launch Query Editor
 
@@ -56,7 +56,7 @@ Amazon Athena requires an S3 location to store query results and metadata.
    - **Database:** `raw` (created by Glue crawler)
    - **Table:** `employees` (ingested by Glue ETL job)
 
-![Query Editor Initial View](03-04-02-query-editor-initial.png)
+![Query Editor Initial View](03-04-02-query-editor.png)
 
 ### 1.3 Configure Query Result Location
 
@@ -82,7 +82,7 @@ Amazon Athena requires an S3 location to store query results and metadata.
    - Size: ~2-2.2 KB per file (compressed)
    - Total data: ~100 KB for 107 employee records
 
-![S3 Data Lake Contents](03-04-04-s3-output-parquet.png)
+![S3 Data Lake Contents](03-04-04-s3-rdspg-output.png)
 
 **🎯 Key Insight:** Parquet columnar format with Snappy compression reduces storage by 60-80% compared to CSV, and dramatically improves query performance by reading only required columns.
 
@@ -100,7 +100,7 @@ During this step, you will execute queries against the `employees` table stored 
    - **Database:** `raw`
 2. Expand **Tables (1)** to see the `employees` table
 
-![Data Source Configuration](03-04-05-data-source-raw.png)
+![Data Source Configuration](03-04-05-raw-query.png)
 
 ---
 
@@ -116,7 +116,7 @@ SELECT * FROM "raw"."employees" LIMIT 10;
 
 #### Expected Results
 
-![Query 1 Results](03-04-06-select-limit-10-results.png)
+![Query 1 Results](03-04-07-query-results-employee.png)
 
 **Performance Metrics:**
 - ✅ **Completed** in 111 ms (Time in queue) + 438 ms (Run time) = **549 ms total**
@@ -151,7 +151,7 @@ SELECT Count(*) FROM "raw"."employees" LIMIT 10;
 
 #### Expected Results
 
-![Query 2 Results](03-04-07-count-results.png)
+![Query 2 Results](03-04-09-query-results-count-employee.png)
 
 **Performance Metrics:**
 - ✅ **Completed** in 70 ms (Time in queue) + 405 ms (Run time) = **475 ms total**
@@ -194,7 +194,7 @@ The error occurs because:
 
 **📌 Important:** This is a known limitation when querying **database views** across federated catalogs, not an issue with base tables.
 
-![Query 3 Error](03-04-08-query-3-error.png)
+![Query 3 Error](03-04-11-error-data.png)
 
 ---
 
@@ -223,7 +223,7 @@ LIMIT 10;
 
 #### Expected Results
 
-![Query 3 Alternative Results](03-04-09-federated-join-alternative.png)
+![Query 3 Alternative Results](03-04-13-query-result-join-data.png)
 
 **Performance Metrics:**
 - ✅ **Completed** in ~15-20 seconds (federated Lambda invocation + RDS query)
