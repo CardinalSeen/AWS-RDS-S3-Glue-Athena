@@ -300,7 +300,7 @@ aws cloudformation describe-stacks --stack-name aws-glue-rds-s3-athena
 - [Athena Federated Query](https://docs.aws.amazon.com/athena/latest/ug/connect-to-a-data-source.html)
 
 ### Community
-- **Author:** [Marc Sandrino ]([url](https://www.linkedin.com/in/marc-sandrino-78927b112/))
+- **Author:** [Marc Sandrino ](https://www.linkedin.com/in/marc-sandrino-78927b112/)
 - **GitHub:** [CardinalSeen/AWS-RDS-S3-Glue-Athena](https://github.com/CardinalSeen/AWS-RDS-S3-Glue-Athena)
 - **Focus Areas:** Data Engineering, Serverless Architecture, Cost Optimization
 
