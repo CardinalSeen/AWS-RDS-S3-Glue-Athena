@@ -380,6 +380,14 @@ ORDER BY salary DESC
 LIMIT 20;
 ```
 
+**Query Performance:**
+- Time in queue: 67 ms
+- Run time: 13.749 sec
+- Data scanned: 1.07 KB
+- Results: 15 rows
+
+![Query Employees with Filtering Result](02-16-query-employees-filtering.png)
+
 #### Join Employees with Departments
 
 ```sql
@@ -397,6 +405,16 @@ JOIN "hr"."countries" c ON l.country_id = c.country_id
 LIMIT 50;
 ```
 
+**Query Performance:**
+- Time in queue: 98 ms
+- Run time: 26.944 sec
+- Data scanned: 7.91 KB
+- Results: 50 rows
+
+This query demonstrates federated joins across multiple tables (employees, departments, locations, countries), showing how Athena can handle complex multi-table queries against RDS.
+
+![Join Employees with Departments Result](02-17-query-join-employees-departments.png)
+
 #### Aggregate Query by Department
 
 ```sql
@@ -411,6 +429,21 @@ JOIN "hr"."departments" d ON e.department_id = d.department_id
 GROUP BY d.department_name
 ORDER BY employee_count DESC;
 ```
+
+**Query Performance:**
+- Time in queue: 58 ms
+- Run time: 11.872 sec
+- Data scanned: 4.16 KB
+- Results: 11 departments
+
+This aggregate query shows salary statistics by department, demonstrating Athena's ability to perform GROUP BY operations and aggregate functions (COUNT, AVG, MIN, MAX) on federated data sources.
+
+**Key Insights from Results:**
+- **Shipping department** has the most employees (45) with an average salary of $3,475.56
+- **Sales department** has 34 employees with the highest average salary of $8,955.88
+- **Executive department** has only 3 employees but the highest individual salary of $24,000.00
+
+![Aggregate Query by Department Result](02-18-query-aggregate-by-department.png)
 
 ## Performance Considerations
 
