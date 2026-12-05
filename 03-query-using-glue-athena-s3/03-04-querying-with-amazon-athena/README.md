@@ -206,19 +206,15 @@ To bypass the Apache Calcite `InvalidInputException`, query the **base table** (
 
 ```sql
 SELECT 
-    s3_emp.employee_id,
-    s3_emp.last_name AS s3_last_name,
-    s3_emp.job_id AS s3_job_id,
-    s3_emp.department_id AS s3_department_id,
-    rds_emp.first_name AS rds_first_name,
-    rds_emp.last_name AS rds_last_name,
-    rds_emp.email AS rds_email,
-    rds_emp.hire_date AS rds_hire_date,
-    rds_emp.salary AS rds_salary
-FROM AwsDataCatalog."raw"."employees" s3_emp
-INNER JOIN pglabcatalog2."hr"."employees" rds_emp
-    ON s3_emp.employee_id = rds_emp.employee_id
-LIMIT 10;
+    d.department_name,
+    COUNT(*) as employee_count,
+    AVG(e.salary) as avg_salary,
+    MIN(e.salary) as min_salary,
+    MAX(e.salary) as max_salary
+FROM "hr"."employees" e
+JOIN "hr"."departments" d ON e.department_id = d.department_id
+GROUP BY d.department_name
+ORDER BY employee_count DESC;
 ```
 
 #### Expected Results
