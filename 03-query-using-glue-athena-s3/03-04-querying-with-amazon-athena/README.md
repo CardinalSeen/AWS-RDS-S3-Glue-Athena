@@ -310,6 +310,15 @@ LIMIT 10;
 
 **Use Case:** Analyze employees in specific departments (e.g., Shipping department_id=50).
 
+#### Expected Results
+
+![Filter by Department Query Results](03-04-14-filter-by-department.png)
+
+**Performance Metrics:**
+- ✅ **Completed** in ~400-500 ms
+- 📊 **Data scanned:** ~13 KB (columnar read)
+- 🔍 **Result:** 10 employees from department 50 (Shipping)
+
 ---
 
 ### Query 5: Aggregate by Job Title
@@ -325,6 +334,20 @@ ORDER BY employee_count DESC;
 ```
 
 **Use Case:** Calculate headcount and average commission by job role for workforce analytics.
+
+#### Expected Results
+
+![Aggregate by Job Title Query Results](03-04-15-aggregate-by-job-title.png)
+
+**Performance Metrics:**
+- ✅ **Completed** in ~400-500 ms
+- 📊 **Data scanned:** ~13 KB
+- 🔍 **Result:** Aggregated employee count and average commission by job title
+
+**Key Insights:**
+- Sales Representatives (SA_REP) have the highest headcount
+- Commission percentages vary significantly by role
+- Executive and management roles may have different compensation structures
 
 ---
 
@@ -343,6 +366,23 @@ ORDER BY s3_count DESC;
 ```
 
 **Use Case:** Validate data lake completeness by comparing S3 row counts with RDS source.
+
+#### Expected Results
+
+![Cross-Catalog Aggregation Query Results](03-04-16-cross-catalog-aggregation.png)
+
+**Performance Metrics:**
+- ✅ **Completed** in ~15-20 seconds (federated query overhead)
+- 📊 **Data scanned:** 13 KB (S3) + full table scan (RDS)
+- 🔍 **Result:** Department-wise comparison of S3 vs RDS row counts
+
+**Key Insights:**
+- Validates data consistency between data lake and operational database
+- FULL OUTER JOIN ensures no departments are missed in either source
+- Useful for ETL validation and data quality checks
+- Slower performance due to cross-catalog federation
+
+**Production Tip:** For large-scale validation, consider materializing RDS data to S3 first and then performing the comparison entirely within Athena for better performance.
 
 ---
 
