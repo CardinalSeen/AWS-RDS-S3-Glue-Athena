@@ -214,6 +214,64 @@ This workshop includes detailed documentation of **2024-2026 AWS Console UI chan
 | **Operational Cost** | Lambda + Athena scan | Glue ETL + Athena scan |
 | **Best For** | Ad-hoc operational queries | Analytics & reporting |
 
+## ⚖️ Pros and Cons
+
+### Approach 1: Federated Query (Athena + RDS)
+
+#### ✅ Pros
+- **Real-time data access** - Query live operational data without delay
+- **No data duplication** - Single source of truth remains in RDS
+- **Quick setup** - 20-30 minutes to configure Lambda connector
+- **No ETL maintenance** - No pipelines to monitor or debug
+- **Cost-effective for small datasets** - Pay only for queries executed
+- **Simplicity** - Fewer moving parts to manage
+
+#### ❌ Cons
+- **Slower query performance** - 10-15 seconds per query (30-50x slower than data lake)
+- **Production database load** - Direct queries impact operational workloads
+- **Limited scalability** - Performance degrades with concurrent users
+- **No historical data** - Can only query current state (unless RDS has audit tables)
+- **Lambda cold starts** - First query may take longer
+- **Network dependency** - Requires stable VPC connectivity
+- **Higher cost at scale** - Lambda invocations add up with frequent queries
+
+### Approach 2: Data Lake (S3 + Glue + Athena)
+
+#### ✅ Pros
+- **Blazing fast queries** - 0.3-0.5 seconds (sub-second performance)
+- **Zero production impact** - Queries run against S3, not operational databases
+- **Massive scalability** - Handle hundreds of concurrent analysts
+- **Cost-efficient at scale** - Columnar format reduces scan costs by 60-80%
+- **Historical analysis** - Retain and query years of historical data
+- **Schema evolution** - Adapt to changing data structures easily
+- **Decoupled architecture** - Analytics independent from operational systems
+- **Advanced optimizations** - Partitioning, compression, file formats
+
+#### ❌ Cons
+- **Data latency** - Batch processing introduces delay (minutes to hours)
+- **Higher initial setup** - 2-3 hours to configure Glue, crawlers, ETL jobs
+- **ETL complexity** - Requires monitoring, error handling, retries
+- **Storage costs** - Must store data in both RDS and S3 (though compressed)
+- **Learning curve** - Requires understanding of Glue, Parquet, partitioning
+- **Not in AWS Free Tier** - Glue ETL jobs incur charges (see cost section)
+- **Operational overhead** - ETL pipelines need ongoing maintenance
+- **Data governance** - Must manage Lake Formation permissions
+
+### 🎯 Which Approach Should You Choose?
+
+| Use Case | Recommended Approach |
+|----------|---------------------|
+| **Real-time dashboards** (< 1 min latency) | Federated Query |
+| **Ad-hoc operational queries** (small team) | Federated Query |
+| **Regulatory queries on live data** | Federated Query |
+| **Analytics & BI reporting** (100+ users) | Data Lake |
+| **Historical trend analysis** (years of data) | Data Lake |
+| **Data science & ML workloads** | Data Lake |
+| **Cost-sensitive high-volume queries** | Data Lake |
+| **Hybrid: operational + analytical** | **Both approaches combined** |
+
+**Best Practice:** Start with federated queries for immediate needs, then build a data lake as analytical requirements grow.
+
 ## 🎓 Key Takeaways for Data Engineers
 
 1. **Hybrid Architectures**: Combine federated queries (operational) and data lakes (analytical) for comprehensive data access strategies
@@ -339,6 +397,52 @@ This workshop is provided as-is for educational purposes. AWS service usage is s
 - Reduce operational database query load with data lakes
 - Enable self-service analytics with Athena
 - Modernize data infrastructure with cloud-native services
+
+---
+
+## 💭 Personal Insights from the Author
+
+### My Journey as an AWS Community Builder Applicant
+
+This is my **second technical write-up** for AWS Community Builder under the **Data Engineer** track. Through this hands-on project, I wanted to share real-world knowledge and best practices with the broader community.
+
+### Why I Created This Workshop
+
+**AWS Glue is not included in the AWS Free Tier** — and yes, I invested my own money to build this comprehensive guide. But for me, what matters most is that **I've shared this project with the community**, especially for those who:
+
+- 🎯 Aspire to become AWS Community Builders
+- 🚀 Want to pursue a career as a Cloud Data Engineer
+- 📚 Are learning AWS Data Engineering products and services
+- 💡 Need real-world examples beyond basic tutorials
+
+### The Cost of Knowledge Sharing
+
+While I incurred some expenses running Glue jobs, RDS instances, and other AWS services, the value I gained was far greater:
+
+- ✅ Deep hands-on experience with AWS data services
+- ✅ Understanding of real-world challenges and UI changes
+- ✅ Ability to troubleshoot and document workarounds
+- ✅ Satisfaction of contributing to the community
+
+**Kahit nagastusan ako ng kaunti dito, ang mahalaga ay nabahagi ko yung project ko.** Para na rin sa mga gusto din maging community builder o maging cloud data engineer, specially focused on AWS Data Engineering products.
+
+*(Translation: Even though I spent a bit of money on this, what's important is that I've shared my project. This is also for those who want to become community builders or cloud data engineers, especially those focused on AWS Data Engineering products.)*
+
+### What I Hope You Gain
+
+If you're reading this, I hope you:
+
+1. **Learn** the practical aspects of building data lakes on AWS
+2. **Avoid** the mistakes and errors I encountered
+3. **Understand** the real costs and trade-offs
+4. **Feel empowered** to build your own projects
+5. **Share** your knowledge with others in return
+
+**Maraming salamat** (Thank you very much) for taking the time to explore this workshop. If it helped you, please ⭐ star the repository and share it with others who might benefit!
+
+---
+
+**For AWS Community Builder applicants:** This project demonstrates not just technical skills, but also commitment to community education and willingness to invest in knowledge sharing.
 
 ---
 
