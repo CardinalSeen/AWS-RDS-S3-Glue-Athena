@@ -1,4 +1,4 @@
-# AWS RDS to S3 Data Lake: Complete ETL Pipeline Workshop
+# From RDS PostgreSQL to an S3 Data Lake: A Hands-On AWS Glue and Athena Workshop
 
 [![AWS](https://img.shields.io/badge/AWS-Data%20Engineering-orange?logo=amazon-aws)](https://aws.amazon.com/)
 [![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-blue?logo=postgresql)](https://www.postgresql.org/)
