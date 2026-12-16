@@ -9,6 +9,8 @@
 
 This comprehensive hands-on workshop demonstrates building a complete data engineering pipeline on AWS, transforming operational data from Amazon RDS PostgreSQL into a queryable data lake using AWS Glue and Amazon Athena. The workshop covers both **federated query** (direct RDS access) and **ETL pipeline** (data lake) approaches, showcasing modern hybrid cloud/on-premise data architectures.
 
+This workshop is based on the AWS Workshop Studio titled "Analytics with Glue and Athena" ([AWS Workshop Studio — Analytics with Glue and Athena](https://catalog.us-east-1.prod.workshops.aws/workshops/2a5fc82d-2b5f-4105-83c2-91a1b4d7abfe/en-US/3-intermediate/analytics-glue-athena)).
+
 **Perfect for:** AWS Community Builder applications, data engineering portfolios, and learning modern data lake architectures.
 
 ## 🏗️ Architecture
@@ -346,6 +348,9 @@ aws cloudformation describe-stacks --stack-name aws-glue-rds-s3-athena
 
 ## 📖 Additional Resources
 
+### AWS Workshop Studio
+- ([AWS Workshop Studio — Analytics with Glue and Athena](https://catalog.us-east-1.prod.workshops.aws/workshops/2a5fc82d-2b5f-4105-83c2-91a1b4d7abfe/en-US/3-intermediate/analytics-glue-athena)).
+
 ### Official AWS Documentation
 - [AWS Glue Developer Guide](https://docs.aws.amazon.com/glue/)
 - [Amazon Athena User Guide](https://docs.aws.amazon.com/athena/)
@@ -408,7 +413,7 @@ This is my **second technical write-up** for AWS Community Builder under the **D
 
 ### Why I Created This Workshop
 
-**AWS Glue is not included in the AWS Free Tier** — and yes, I invested my own money to build this comprehensive guide. But for me, what matters most is that **I've shared this project with the community**, especially for those who:
+**AWS Glue is not included in the AWS Free Tier** - and yes, I invested my own money to build this comprehensive guide. But for me, what matters most is that **I've shared this project with the community**, especially for those who:
 
 - 🎯 Aspire to become AWS Community Builders
 - 🚀 Want to pursue a career as a Cloud Data Engineer
