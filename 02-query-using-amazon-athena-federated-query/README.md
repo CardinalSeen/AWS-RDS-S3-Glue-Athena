@@ -1,5 +1,9 @@
 # Query Using Amazon Athena Federated Query
 
+> **📚 Based on AWS Workshop Studio**: [Analytics with Glue and Athena - Task 2](https://catalog.us-east-1.prod.workshops.aws/workshops/2a5fc82d-2b5f-4105-83c2-91a1b4d7abfe/en-US/3-intermediate/analytics-glue-athena/task2)
+>
+> This guide is adapted from the official AWS Workshop Studio content with additional troubleshooting, UI updates (2024-2026), and production best practices.
+
 ## Overview
 
 Amazon Athena uses data source connectors backed by AWS Lambda to run federated queries. A data source connector acts as a translator between Athena and your target data source. This enables you to query data directly from Amazon RDS PostgreSQL without ETL processes, combining on-premises or RDS data with cloud services in a hybrid data engineering approach.

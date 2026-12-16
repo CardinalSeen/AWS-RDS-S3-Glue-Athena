@@ -1,5 +1,9 @@
 # Prepare the Environment
 
+> **📚 Based on AWS Workshop Studio**: [Analytics with Glue and Athena - Task 1](https://catalog.us-east-1.prod.workshops.aws/workshops/2a5fc82d-2b5f-4105-83c2-91a1b4d7abfe/en-US/3-intermediate/analytics-glue-athena/task1)
+>
+> This guide is adapted from the official AWS Workshop Studio content with additional troubleshooting, UI updates (2024-2026), and production best practices.
+
 ## Overview
 
 Once the foundational CloudFormation environment is provisioned, preparing the workspace for hybrid analytics requires seeding the relational database, enabling secure network connectivity, and establishing storage for both data lake outputs and query results.

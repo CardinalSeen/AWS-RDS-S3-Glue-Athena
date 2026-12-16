@@ -1,5 +1,9 @@
 # Requirements: AWS Glue Setup
 
+> **📚 Based on AWS Workshop Studio**: [Analytics with Glue and Athena - Task 3](https://catalog.us-east-1.prod.workshops.aws/workshops/2a5fc82d-2b5f-4105-83c2-91a1b4d7abfe/en-US/3-intermediate/analytics-glue-athena/task3)
+>
+> This guide is adapted from the official AWS Workshop Studio content with additional troubleshooting, UI updates (2024-2026), and production best practices.
+
 ## Overview
 
 Before building production-grade ETL pipelines with AWS Glue, you must establish proper IAM permissions and create a data catalog database. This requirements phase ensures AWS Glue can access your RDS database, read secrets from AWS Secrets Manager, write data to Amazon S3, and organize metadata in the AWS Glue Data Catalog.

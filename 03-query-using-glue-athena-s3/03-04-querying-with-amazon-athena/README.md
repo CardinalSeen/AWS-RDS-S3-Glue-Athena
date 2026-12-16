@@ -1,5 +1,9 @@
 # Step 4: Querying with Amazon Athena
 
+> **📚 Based on AWS Workshop Studio**: [Analytics with Glue and Athena - Task 3: Subtask 4](https://catalog.us-east-1.prod.workshops.aws/workshops/2a5fc82d-2b5f-4105-83c2-91a1b4d7abfe/en-US/3-intermediate/analytics-glue-athena/task3/subtask4)
+>
+> This guide is adapted from the official AWS Workshop Studio content with additional troubleshooting, UI updates (2024-2026), and production best practices.
+
 ## Overview
 
 Now that you have successfully ingested data from RDS PostgreSQL into the S3 data lake using AWS Glue, you will use **Amazon Athena** to analyze the employee data stored in Amazon S3. Amazon Athena is an interactive query service that makes it easy to analyze data directly in Amazon Simple Storage Service (Amazon S3) using standard SQL.
