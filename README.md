@@ -9,7 +9,7 @@
 
 This comprehensive hands-on workshop demonstrates building a complete data engineering pipeline on AWS, transforming operational data from Amazon RDS PostgreSQL into a queryable data lake using AWS Glue and Amazon Athena. The workshop covers both **federated query** (direct RDS access) and **ETL pipeline** (data lake) approaches, showcasing modern hybrid cloud/on-premise data architectures.
 
-This workshop is based on the AWS Workshop Studio titled "Analytics with Glue and Athena" ([AWS Workshop Studio - Analytics with Glue and Athena](https://catalog.us-east-1.prod.workshops.aws/workshops/2a5fc82d-2b5f-4105-83c2-91a1b4d7abfe/en-US/3-intermediate/analytics-glue-athena)).
+This workshop is based on the AWS Workshop Studio titled ([AWS Workshop Studio - Analytics with Glue and Athena](https://catalog.us-east-1.prod.workshops.aws/workshops/2a5fc82d-2b5f-4105-83c2-91a1b4d7abfe/en-US/3-intermediate/analytics-glue-athena)).
 
 **Perfect for:** AWS Community Builder applications, data engineering portfolios, and learning modern data lake architectures.
 
